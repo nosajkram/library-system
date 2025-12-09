@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Books</title>
+
+<style>
+    body {
+        font-family: 'Merriweather', serif;
+        margin: 0;
+        background: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1400&q=80') 
+            no-repeat center center fixed;
+        background-size: cover;
+        color: #3b2f2f;
+        padding: 30px;
+        position: relative;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(255, 244, 214, 0.75);
+        backdrop-filter: blur(2px);
+        z-index: -1;
+    }
+
+    .top-bar {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+    }
+
+    .back {
+        color: #6b3e1f;
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    #datetime {
+        font-size: 18px;
+        color: #5c3a17;
+        font-weight: 600;
+    }
+
+    h1 {
+        text-align: center;
+        color: #4b2b14;
+        text-shadow: 0 0 6px #ffe7c7;
+    }
+
+    /* FORM & SEARCH BOX */
+    .form-box {
+        background: #c8a97e;
+        padding: 25px;
+        border-radius: 15px;
+        width: 90%;
+        max-width: 700px;
+        margin: 20px auto;
+        box-shadow: 0 0 15px #d2b48c;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #b18a5b;
+        background: #fffaf0;
+        color: #4b2b14;
+        font-size: 15px;
+        box-sizing: border-box;
+    }
+
+    input:focus, select:focus {
+        border-color: #8b5c2d;
+        box-shadow: 0 0 8px #c19663;
+        outline: none;
+    }
+
+    button {
+        padding: 12px;
+        background: #8b5c2d;
+        border: none;
+        color: white;
+        font-size: 16px;
+        border-radius: 8px;
+        width: 100%;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #a87134;
+    }
+
+    /* TABLE */
+    table {
+        width: 100%;
+        margin-top: 35px;
+        border-collapse: collapse;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        font-family: 'Merriweather', serif;
+        background: rgba(255, 249, 235, 0.95);
+    }
+
+    th, td {
+        padding: 14px 18px;
+        text-align: left;
+    }
+
+    th {
+        background: #c8a97e;
+        color: #4b2b14;
+        font-weight: 700;
+        border-bottom: 2px solid #d2b48c;
+    }
+
+    td {
+        border-bottom: 1px solid #e5d2b0;
+        color: #5a3b23;
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    tr:hover {
+        background: rgba(255, 243, 219, 0.8);
+    }
+
+    .edit-btn, .delete-btn {
+        font-family: 'Merriweather', serif;
+        font-weight: 600;
+        padding: 8px 14px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .edit-btn {
+        background: #d98032;
+        color: #fff;
+        margin-right: 6px;
+    }
+    .edit-btn:hover { background: #b86a20; }
+
+    .delete-btn {
+        background: #c0392b;
+        color: #fff;
+    }
+    .delete-btn:hover { background: #a32c21; }
+
+    /* Optional: Responsive table scroll */
+    @media (max-width: 800px) {
+        table, thead, tbody, th, td, tr { display: block; }
+        th {
+            position: sticky;
+            top: 0;
+            background: #c8a97e;
+        }
+        td {
+            border-bottom: 1px solid #e5d2b0;
+            position: relative;
+            padding-left: 50%;
+        }
+        td::before {
+            position: absolute;
+            left: 15px;
+            width: 45%;
+            white-space: nowrap;
+            font-weight: 700;
+            color: #4b2b14;
+        }
+        td:nth-of-type(1)::before { content: "Book ID"; }
+        td:nth-of-type(2)::before { content: "Title"; }
+        td:nth-of-type(3)::before { content: "Author"; }
+        td:nth-of-type(4)::before { content: "Category"; }
+        td:nth-of-type(5)::before { content: "Year"; }
+        td:nth-of-type(6)::before { content: "Copies"; }
+        td:nth-of-type(7)::before { content: "Action"; }
+    }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+    <a class="back" href="index.html">← Back to Home</a>
+    <div id="datetime"></div>
+</div>
+
+<h1>Book Management</h1>
+
+<!-- Book Form -->
+<div class="form-box">
+    <input type="text" id="bookId" placeholder="Book ID">
+    <input type="text" id="title" placeholder="Book Title">
+    <input type="text" id="author" placeholder="Author">
+    <select id="category">
+        <option disabled selected>Select Category</option>
+        <option>Fiction</option>
+        <option>Non-Fiction</option>
+        <option>Science</option>
+        <option>Technology</option>
+        <option>Education</option>
+        <option>History</option>
+        <option>Novel</option>
+        <option>Others</option>
+    </select>
+    <input type="number" id="year" placeholder="Year Published">
+    <input type="number" id="copies" placeholder="Copies Available">
+    <button id="actionBtn" onclick="addBook()">Add Book</button>
+</div>
+
+<!-- Search Box -->
+<div class="form-box" style="max-width: 400px; margin: 20px auto;">
+    <input type="text" id="searchInput" placeholder="Search books..." onkeyup="searchBooks()" />
+</div>
+
+<!-- Books Table -->
+<table>
+    <thead>
+        <tr>
+            <th>Book ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>Year</th>
+            <th>Copies</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="bookTable"></tbody>
+</table>
+
+<script>
+    let books = [];
+    let editIndex = -1;
+
+    function addBook() {
+        const id = document.getElementById('bookId').value;
+        const title = document.getElementById('title').value;
+        const author = document.getElementById('author').value;
+        const category = document.getElementById('category').value;
+        const year = document.getElementById('year').value;
+        const copies = document.getElementById('copies').value;
+
+        if (!id || !title || !author || !category || !year || !copies) {
+            alert("Please fill out all fields!");
+            return;
+        }
+
+        if (editIndex === -1) {
+            books.push({ id, title, author, category, year, copies });
+        } else {
+            books[editIndex] = { id, title, author, category, year, copies };
+            editIndex = -1;
+            document.getElementById("actionBtn").innerText = "Add Book";
+        }
+
+        clearForm();
+        displayBooks();
+    }
+
+    function editBook(index) {
+        const book = books[index];
+        document.getElementById('bookId').value = book.id;
+        document.getElementById('title').value = book.title;
+        document.getElementById('author').value = book.author;
+        document.getElementById('category').value = book.category;
+        document.getElementById('year').value = book.year;
+        document.getElementById('copies').value = book.copies;
+
+        editIndex = index;
+        document.getElementById("actionBtn").innerText = "Update Book";
+    }
+
+    function deleteBook(index) {
+        books.splice(index, 1);
+        displayBooks();
+    }
+
+    function clearForm() {
+        document.getElementById('bookId').value = "";
+        document.getElementById('title').value = "";
+        document.getElementById('author').value = "";
+        document.getElementById('category').value = "";
+        document.getElementById('year').value = "";
+        document.getElementById('copies').value = "";
+    }
+
+    function displayBooks() {
+        const table = document.getElementById('bookTable');
+        const searchValue = document.getElementById('searchInput')?.value.toLowerCase() || "";
+        table.innerHTML = "";
+
+        books.forEach((book, index) => {
+            const combined = `${book.id} ${book.title} ${book.author} ${book.category}`.toLowerCase();
+            if (combined.includes(searchValue)) {
+                table.innerHTML += `
+                    <tr>
+                        <td>${book.id}</td>
+                        <td>${book.title}</td>
+                        <td>${book.author}</td>
+                        <td>${book.category}</td>
+                        <td>${book.year}</td>
+                        <td>${book.copies}</td>
+                        <td>
+                            <button class="edit-btn" onclick="editBook(${index})">Edit</button>
+                            <button class="delete-btn" onclick="deleteBook(${index})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            }
+        });
+    }
+
+    function searchBooks() {
+        displayBooks(); // dynamically filter table
+    }
+
+    /* DATE TIME */
+    function updateClock() {
+        const now = new Date();
+        document.getElementById("datetime").innerHTML =
+            now.toLocaleDateString() + " • " + now.toLocaleTimeString();
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Library System - Home</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<style>
+    /* GLOBAL AESTHETIC BACKGROUND */
+    body {
+        margin: 0;
+        font-family: 'Merriweather', serif;
+
+        /* Bright vintage library */
+        background: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1400&q=80')
+        no-repeat center center fixed;
+        background-size: cover;
+
+        /* Soft bright overlay */
+        background-color: rgba(255, 248, 235, 0.65);
+        background-blend-mode: lighten;
+
+        color: #3b2f2f;
+        overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+        background: rgba(210, 180, 140, 0.85); /* light brown */
+        padding: 25px;
+        text-align: center;
+        font-size: 36px;
+        letter-spacing: 2px;
+        font-weight: 700;
+        color: #4b3b3b;
+        border-bottom: 2px solid #d6bfa3;
+        backdrop-filter: blur(5px);
+        font-family: 'Playfair Display', serif;
+    }
+
+    /* SECTION TITLE */
+    .section-title {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 32px;
+        letter-spacing: 1px;
+        font-weight: 700;
+        color: #4b3b3b;
+        text-shadow: 0px 0px 3px #ffffffaa;
+        font-family: 'Playfair Display', serif;
+    }
+    /* INTRODUCTION SECTION */
+.intro-section {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.intro-box {
+    max-width: 800px;
+    margin: auto;
+    background: rgba(255, 250, 240, 0.85);
+    padding: 30px;
+    border-radius: 15px;
+    border: 2px solid #e6d2b5;
+    box-shadow: 0 0 15px #00000022;
+    backdrop-filter: blur(4px);
+}
+
+.intro-box h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: #4b3b3b;
+    font-family: 'Playfair Display', serif;
+}
+
+.intro-box p {
+    font-size: 17px;
+    color: #5a4632;
+    line-height: 1.6;
+}
+
+.intro-box h3 {
+    margin-top: 25px;
+    font-size: 22px;
+    color: #4b3b3b;
+}
+
+.intro-box ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 12px;
+}
+
+.intro-box ul li {
+    font-size: 17px;
+    margin-bottom: 8px;
+    color: #6b533b;
+}
+
+
+    /* TEAM GRID */
+    .team-container {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 25px;
+        padding: 40px;
+    }
+
+    /* MEMBER CARD */
+    .member {
+        background: rgba(210, 180, 140, 0.85); /* light brown */
+        backdrop-filter: blur(4px);
+        border-radius: 15px;
+        text-align: center;
+        padding: 25px 15px;
+        border: 2px solid #e7d1b5;
+        transition: 0.3s;
+        box-shadow: 0 0 12px #00000022;
+        font-family: 'Merriweather', serif;
+    }
+
+    .member:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 250, 240, 0.95);
+        box-shadow: 0 0 20px #00000033;
+    }
+
+    .member img {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        border: 3px solid #c9a878;
+        box-shadow: 0 0 10px #d8c2a7;
+        margin-bottom: 12px;
+        object-fit: cover;
+    }
+
+    h3 {
+        margin: 5px 0;
+        font-size: 20px;
+        color: #5a4632;
+        font-weight: 700;
+    }
+
+    p {
+        margin: 0;
+        font-size: 15px;
+        color: #7a6047;
+    }
+
+    /* BUTTON */
+    .button-wrapper {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    a.button {
+        display: inline-block;
+        padding: 14px 30px;
+        background: #c9a878;
+        color: #fff;
+        font-size: 18px;
+        font-weight: 700;
+        border-radius: 10px;
+        text-decoration: none;
+        transition: 0.3s;
+        box-shadow: 0 4px 15px #00000033;
+        font-family: 'Merriweather', serif;
+    }
+
+    a.button:hover {
+        background: #b89263;
+        transform: scale(1.03);
+        box-shadow: 0 6px 20px #00000045;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+        .team-container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .team-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>Library Management System</header>
+<!-- INTRODUCTION SECTION -->
+<section class="intro-section">
+    <div class="intro-box">
+        <h2>Welcome to Our Library Management System</h2>
+        <p>
+            Our Library Management System is designed to provide a smooth and organized way 
+            to handle books, manage records, and support both students and staff in accessing 
+            essential learning materials. This project showcases our teamwork, creativity, and 
+            dedication in developing a simple but effective system for book management.
+        </p>
+
+        <h3>Website Features</h3>
+        <ul>
+            <li>📚 Add, Edit, and Delete Books</li>
+            <li>🔍 Search books easily</li>
+            <li>📄 View complete book listings</li>
+            <li>⬇️ Export and Import CSV files for records</li>
+        </ul>
+    </div>
+</section>
+
+
+<h2 class="section-title">Meet Our Team</h2>
+
+<!-- TOP 5 MEMBERS -->
+<div class="team-container">
+    <div class="member"><img src="jasonlangpogi.png"/><h3>Antonio, Mark Jason A.</h3><p>Project Leader</p></div>
+    <div class="member"><img src="aben.jpg" /><h3>Aben, Annaleah D.</h3><p>Member</p></div>
+    <div class="member"><img src="acosta.jpg" /><h3>Acosta, Rafael Joshua Y.</h3><p>Member</p></div>
+    <div class="member"><img src="antalan.jpg" /><h3>Antalan, Jaime P. </h3><p>Member</p></div>
+    <div class="member"><img src="gascon.jpg" /><h3>Gascon, Aljhon</h3><p>Member</p></div>
+</div>
+
+<!-- BOTTOM 5 MEMBERS -->
+<div class="team-container">
+    <div class="member"><img src="john.jpg" /><h3>Gutierrez, John D.</h3><p>Member</p></div>
+    <div class="member"><img src="joan.jpg" /><h3>Ramos, Joan G.</h3><p>Member</p></div>
+    <div class="member"><img src="cath.jpg" /><h3>Mariano, Catherine S.</h3><p>Member</p></div>
+    <div class="member"><img src="laysa.jpg" /><h3>Medios, Elaiza Mae S.</h3><p>Member</p></div>
+    <div class="member"><img src="mika.jpg" /><h3>Salvania, Mikaella V.</h3><p>Member</p></div>
+</div>
+
+<div class="button-wrapper">
+    <a class="button" href="crud.html">Go to Book Management</a>
+</div>
+
+</body>
+</html>
